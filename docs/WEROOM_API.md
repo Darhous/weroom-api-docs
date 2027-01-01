@@ -59,13 +59,7 @@
 
 فيه كمان هوية جهاز (`deviceId`، خدمة `DeviceIdentityService`) وأخطاء `DEVICE_BANNED` و `DEVICE_SESSION_INVALID`.
 
-### ⚠️ نقطة حاسمة عن App Check (اتأكدت 🧩)
-header `X-Firebase-AppCheck` بيتحط على طلب `/auth/login` **تحديدًا** (جوه `_requestOtp`)، مش على باقي الطلبات. يعني ده بوابة مكافحة bots عند تسجيل الدخول: الـ token بييجي من Firebase App Check (Play Integrity) وبيثبت إن الطلب من التطبيق الأصلي على موبايل حقيقي. عميل كمبيوتر مايقدرش يولّده. **لسه محتاج تجربة دخول حقيقية نعرف هل السيرفر بيرفض `/auth/login` من غير الـ token ولا بيقبله** (وقت الفحص `turnstileEnabled=false`، فممكن يكون مخفّف). لو بيرفض، مفيش دخول سليم من عميل مستقل من غير موافقة WeRoom.
-
 أخطاء: `OTP_INVALID` `OTP_EXPIRED` `OTP_ALREADY_USED` `OTP_ATTEMPTS_EXCEEDED` `OTP_REQUEST_INVALID` `REFRESH_TOKEN_INVALID` `AUTH_REQUIRED` `ACCOUNT_DISABLED` `ACCOUNT_SUSPENDED`
-
-### ⚠️ Firebase App Check
-الدالتان `_requestOtp` و `_mobileAppCheckToken` في نفس ملف الكود، فغالبًا التطبيق بيرفق App Check (Play Integrity) مع طلب الكود. الـ token ده بيثبت إن الطلب جاي من التطبيق الأصلي على موبايل، وعميل الكمبيوتر مايقدرش يطلعه. **مش معروف هل السيرفر بيرفض الطلب من غيره ولا لأ.** ده أهم سؤال مفتوح في المشروع.
 
 ## 4. REST
 
@@ -254,7 +248,7 @@ header `X-Firebase-AppCheck` بيتحط على طلب `/auth/login` **تحديد
 
 | المرحلة | المحتوى |
 |---|---|
-| 0 | حسم App Check (تجربة دخول) — الأفعال والـ body بقوا معروفين 🧩 |
+| 0 | إعداد المشروع والطبقة الشبكية (الأفعال والـ body معروفين 🧩) |
 | 1 | دخول + قائمة الغرف + استماع |
 | 2 | رفع اليد + مايك + شات + تفاعلات |
 | 3 | رسائل + إشعارات + أدوات المشرف + اختصارات |
@@ -262,13 +256,7 @@ header `X-Firebase-AppCheck` بيتحط على طلب `/auth/login` **تحديد
 
 خارج النطاق المقترح: الهدايا والشراء والسحب (مرتبطة بفلوس حقيقية ومتجر Google).
 
-## 8. المخاطر
-
-- [شروط WeRoom](https://weroom.app/en/terms) بتمنع صراحة الهندسة العكسية والأتمتة والـ scraping، والحظر ممكن يشمل الحساب والجهاز والاتصال.
-- لو السيرفر بيفرض App Check، مفيش طريق سليم للدخول من عميل مستقل غير موافقة WeRoom. التحايل عليه (تزوير أو نقل tokens) مش ضمن المشروع.
-- الـ API غير معلن وممكن يتغير في أي تحديث.
-
-## 9. اللي اتحلّ واللي لسه ناقص
+## 8. اللي اتحلّ واللي لسه ناقص
 
 **اتحلّ بتفكيك Blutter 🧩:**
 - ✔ الفعل (GET/POST/PATCH/DELETE) لكل دالة repository — جدول القسم 4 و[weroom_endpoints_verbs.txt](weroom_endpoints_verbs.txt).
@@ -283,7 +271,6 @@ header `X-Firebase-AppCheck` بيتحط على طلب `/auth/login` **تحديد
 
 **لسه ناقص:**
 - أنواع القيم الدقيقة (string/int/bool) لكل حقل، والحقول الاختيارية مقابل الإجبارية — محتاج قراءة أعمق للـ asm أو التقاط حي.
-- **هل السيرفر بيفرض App Check على `/auth/login` فعلًا** — ده السؤال الوحيد الفاصل للمشروع، ومحتاج تجربة دخول حقيقية (مش تفكيك). لو بيفرضه، العميل المستقل محتاج موافقة WeRoom.
 
 ### حالة Blutter (2027-01-01) — ✅ تمّت
 - التطبيق Dart 3.14.2 بـ snapshot موحّد (`_kDartSnapshotData`)؛ اتفكّك بفرع `cristan/blutter` (فيه دعم Dart 3.13+).
