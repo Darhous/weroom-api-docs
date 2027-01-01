@@ -1,0 +1,108 @@
+
+### DirectCallModel.fromJson  (11)  [direct_call_model.dart]
+id, conversationId, callerId, calleeId, type, status, caller, callee, createdAt, acceptedAt, endedAt
+
+### EventPersonModel.fromJson  (3)  [event_model.dart]
+id, name, avatarUrl
+
+### EventClubModel.fromJson  (3)  [event_model.dart]
+id, name, avatarUrl
+
+### ClubEventModel.fromJson  (11)  [event_model.dart]
+id, title, description, scheduledAt, repeat, club, creator, coHosts, attendees, isRsvped, rsvps
+
+### ConversationModel.fromJson  (10)  [conversation_model.dart]
+id, updatedAt, participants, messages, unreadCount, canCall, isSystem, isReadOnly, isMuted, isMessageRequest
+
+### MessageReply.fromJson  (7)  [message_model.dart]
+id, senderId, content, sender, name, isDeleted, type
+
+### MessageModel.fromJson  (19)  [message_model.dart]
+id, conversationId, senderId, content, headline, storyId, type, mediaUrl, mediaDurationMs, mediaMode, mediaViewsUsed, remainingViews, isRead, readAt, createdAt, sender, linkPreview, replyTo, directCall
+
+### NotificationSender.fromJson  (3)  [notification_model.dart]
+id, name, avatarUrl
+
+### NotificationModel.fromJson  (8)  [notification_model.dart]
+id, type, title, body, isRead, createdAt, senderId, sender
+
+### RoomCameraSettings.fromJson  (4)  [room_camera_settings.dart]
+resolution, thumbnailQuality, frameRate, bitrateKbps
+
+### RoomChatMessage.fromJson  (12)  [room_chat_message.dart]
+sender, id, roomId, senderId, name, username, avatarUrl, giftLevel, weScoreBadge, content, imageUrl, createdAt
+
+### RoomGameModel.fromJson  (24)  [room_game_model.dart]
+gameType, roomId, hostId, phase, minPlayers, maxPlayers, roundDurationSeconds, players, drawerId, drawerName, roundNumber, totalRounds, endsAt, word, wordOptions, wordHint, strokes, guesses, winnerIds, pieces, legalMoves, currentPlayerIndex, currentPlayerId, diceValue
+
+### RoomGameGuess.fromJson  (6)  [room_game_model.dart]
+id, userId, userName, text, isCorrect, timestamp
+
+### RoomGameStroke.fromJson  (4)  [room_game_model.dart]
+id, color, width, points
+
+### RoomGamePoint.fromJson  (2)  [room_game_model.dart]
+x, y
+
+### RoomLudoLegalMove.fromJson  (4)  [room_game_model.dart]
+pieceId, playerIndex, fromPosition, toPosition
+
+### RoomLudoPiece.fromJson  (3)  [room_game_model.dart]
+id, playerIndex, trackPosition
+
+### RoomGamePlayer.fromJson  (7)  [room_game_model.dart]
+id, name, avatarUrl, score, hasGuessed, playerIndex, forfeited
+
+### ParticipantModel.fromJson  (14)  [room_model.dart]
+name, avatarUrl, id, username, weScoreBadge, role, isMuted, isCameraEnabled, isOnPhone, isFollowing, isFollowRequested, isFollowedBy, pokesFromFollowingOnly, raisedAt
+
+### RoomModel.fromJson  (46)  [room_model.dart]
+host, club, speakers, listeners, totalParticipants, participantsCount, listenersPagination, raisedHands, id, title, topic, languageCode, status, type, isRadio, hostId, clubId, name, clubName, avatarUrl, clubAvatarUrl, createdAt, isUtc, total, nextCursor, hasMore, raisedHandsTotal, pinnedItem, allowVideo, fallback, showConversations, allowChat, weScoreBadgesEnabled, soundboardEnabled, spatialEnabled, strictModerationEnabled, chatPermission, allowWebListening, replayEnabled, showReplayOnProfile, handRaising, autoApproveSpeakers, maximumActiveCameras, cameraSettings, canJoinStageDirectly, viewerHasSpecialEntrance
+
+### RoomModeratorAction.fromJson  (10)  [room_moderator_action.dart]
+actor, target, metadata, id, roomId, action, name, avatarUrl, actorLabel, createdAt
+
+### RoomMusicState.fromJson  (9)  [room_music_state.dart]
+volume, roomId, revision, serverTime, positionSeconds, playing, available, current, queue
+
+### RoomMusicTrack.fromJson  (6)  [room_music_state.dart]
+id, videoId, title, channelTitle, thumbnailUrl, durationSeconds
+
+### RoomSpatialState.fromJson  (13)  [room_spatial_state.dart]
+roomId, sessionId, enabled, revision, settingsVersion, musicPlaying, musicStartedAt, musicRevision, theme, themeRevision, serverTime, participants, id
+
+### SpatialPerson.fromJson  (6)  [room_spatial_state.dart]
+id, name, isJoined, avatarUrl, x, y
+
+### ClubInviteCandidate.fromJson  (6)  [club_invite_candidate.dart]
+id, name, username, avatarUrl, isInvited, canRevoke
+
+### FollowRequestModel.fromJson  (3)  [follow_request_model.dart]
+id, user, createdAt
+
+### FollowResult.fromJson  (2)  [follow_request_model.dart]
+isFollowRequested, isFollowing
+
+### KarmaModel.fromJson  (7)  [karma_model.dart]
+score, percentile, profileScore, engagementScore, badge, weScoreBadgesEnabled, nextBadge
+
+### KarmaNextBadgeModel.fromJson  (4)  [karma_model.dart]
+name, requiredScore, progress, approximate
+
+### KarmaBadgeModel.fromJson  (3)  [karma_model.dart]
+name, percentile, icon
+
+### ReplayModel.fromJson  (7)  [user_model.dart]
+id, title, topic, endedAt, host, recordingStatus, durationMs
+
+### ClubMemberModel.fromJson  (4)  [user_model.dart]
+userId, role, isTrusted, user
+
+### ClubModel.fromJson  (21)  [user_model.dart]
+id, name, joinPolicy, startPermission, speakPermission, chatAccess, currentUserAdmission, canAccessChat, languageCode, activeRoomsCount, avatarUrl, description, creatorId, currentUserRole, isChatMuted, members, rooms, createdAt, lastChatMessage, nextMembersCursor, user
+
+### UserModel.fromJson  (36)  [user_model.dart]
+id, name, username, nameChangeAvailableAt, usernameChangeAvailableAt, avatarUrl, email, emailVerifiedAt, emailMarketingConsent, bio, isDeleted, acceptsCalls, storyPushEnabled, messagesFromMutualsOnly, pokesFromFollowingOnly, isPrivate, isFollowRequested, canViewProfile, isFollowing, preferredLanguage, en, isFollowedBy, isBlocked, hasBlockedMe, isOnline, lastSeenAt, activeRoom, giftLevel, karma, followersCount, followingCount, mutualsCount, mutualFriendsCount, mutualFriendsPreview, clubs, replays
+
+### UserActiveRoomModel.fromJson  (5)  [user_model.dart]
+participantCount, id, title, type, clubName

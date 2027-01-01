@@ -1,0 +1,16 @@
+WeRoom enum string values (from decompiled code, Blutter) — 2027-01-01
+
+Room.type (غرفة)         : OPEN (عام) | CLOSED (خاص) | SOCIAL   [غرف النادي = OPEN]
+Room.chatPermission      : EVERYONE | HOST_FOLLOWERS | TRUSTED_FOLLOWERS | OFF
+Room.handRaising         : EVERYONE | HOST_FOLLOWERS | OFF
+Room.status              : LIVE | CLOSED   (+ أحداث ROOM_STARTED/ROOM_ENDED)
+Participant/Room role     : HOST | CO_HOST | MODERATOR | SPEAKER | LISTENER
+
+Club.joinPolicy          : OPEN | APPROVAL | INVITE_ONLY
+Club.startPermission      : EVERYONE | ALL_MEMBERS | MANAGERS | MODERATORS_CHOOSE | TRUSTED_MEMBERS
+Club.speakPermission      : EVERYONE | ALL_MEMBERS | MANAGERS | MODERATORS_CHOOSE | TRUSTED_MEMBERS
+Club.chatAccess          : EVERYONE | ALL_MEMBERS | MANAGERS | MODERATORS_CHOOSE | TRUSTED_MEMBERS
+Club member role          : OWNER | ADMIN | MEMBER
+Club admission/status     : REQUEST | INVITATION | APPROVAL
+
+ملاحظة: الأسماء مؤكدة من الكود؛ تطابق كل قيمة بالظبط مع أي حقل قد يحتاج تأكيد حي.

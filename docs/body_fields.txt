@@ -1,0 +1,191 @@
+postWithHeaders _requestOtp                    path:-
+           fields: smsFallbackOtpId, phone, language, whatsapp
+get        botProtectionConfig            path:/auth/login-security /auth/login-security
+post       verifyOtp                      path:/auth/verify /auth/verify
+           fields: otpId, code, data, accessToken, refreshToken, user, id
+============================================================ features\auth\data\repositories\auth_repository.dart
+post       registerVoipToken              path:/me/voip-token /me/voip-token
+           fields: token, isPhysicalDevice, data
+post       start                          path:-
+           fields: type, deferNotification, data, call, livekit
+============================================================ features\calls\data\repositories\calls_repository.dart
+============================================================ features\calls\data\repositories\club_calls_repository.dart
+get        getConversations               path:/messages/conversations /messages/conversations
+get        getUnreadConversationCount     path:/messages/conversations/unread-count /messages/conversations/unread-count
+post       closePhotoView                 path:/close /close /close
+           fields: sessionId, data
+get        getMessagesPage                path:-
+           fields: beforeId, page, limit, queryParameters
+post       createConversation             path:/messages/conversations /messages/conversations
+           fields: targetUserId, data
+patch      setConversationMuted           path:/notifications /notifications /notifications
+           fields: isMuted, data
+post       sendMessage                    path:-
+           fields: content, replyToId, type, mediaUrl, mediaDurationMs, mediaMode, data
+?          commitPhotoView                path:/commit /commit /commit
+           fields: sessionId
+post/sessionIdentity _postPhotoSession              path:-
+           fields: data
+getBytes   loadPhotoView                  path:-
+           fields: caseSensitive, dotAll, multiLine, unicode, sessionId
+?          preparePhotoView               path:/open /open /open
+           fields: requestId, sessionId, mediaUrl
+============================================================ features\messages\data\repositories\messages_repository.dart
+get        state                          path:/rooms/ /rooms/ /rooms/ /music /music /music
+post       command                        path:/rooms/ /rooms/ /rooms/ /music/commands /music/commands /music/commands
+           fields: data
+get        search                         path:/rooms/ /rooms/ /rooms/ /music/search /music/search /music/search
+           fields: q, queryParameters
+============================================================ features\room\data\repositories\room_music_repository.dart
+get        fetchFeed                      path:/rooms/feed /rooms/feed
+           fields: limit, languageCode, cursor, queryParameters
+post       fetchFeedUpdates               path:/rooms/feed/updates /rooms/feed/updates
+           fields: ids, data
+get        getRoomChat                    path:-
+           fields: limit, queryParameters
+get        getRoom                        path:-
+           fields: listenerCursor, listenerLimit, queryParameters
+post       requestPrivateRoom             path:/rooms/private-invites /rooms/private-invites
+           fields: userId, data
+post       promoteToModerator             path:-
+           fields: userId, data
+post       raiseHand                      path:-
+           fields: autoApproved
+post       banUser                        path:-
+           fields: userId, data
+post       kickUser                       path:-
+           fields: userId, data
+post       moveToAudience                 path:-
+           fields: userId, data
+post       closeParticipantCamera         path:-
+           fields: userId, data
+post       muteSpeaker                    path:-
+           fields: userId, data
+post       demoteModerator                path:-
+           fields: userId, data
+post       inviteToSpeak                  path:-
+           fields: userId, data
+post       approveSpeaker                 path:-
+           fields: userId, data
+post       inviteToPrivateRoom            path:-
+           fields: userId, data
+post       sendRoomChat                   path:-
+           fields: imageUrl, content, data
+post       createRoom                     path:/rooms /rooms
+           fields: title, languageCode, gameLanguageCode, topic, type, clubId, pinnedItem, allowChat, allowVideo, spatialEnabled, showConversations, strictModerationEnabled, chatPermission, allowWebListening, replayEnabled, showReplayOnProfile, handRaising, autoApproveSpeakers, data
+patch      updateRoomSettings             path:-
+           fields: title, languageCode, type, pinnedItem, allowChat, allowVideo, showConversations, soundboardEnabled, spatialEnabled, strictModerationEnabled, chatPermission, allowWebListening, handRaising, autoApproveSpeakers, data
+post       inviteUserToRoom               path:-
+           fields: userId, data, sent
+get        getRoomAccess                  path:/access /access /access
+           fields: status, type, error, code
+get        getLinkPreview                 path:/link-previews /link-previews
+           fields: url, queryParameters
+============================================================ features\room\data\repositories\room_repository.dart
+post       submitReport                   path:/reports /reports
+           fields: data
+============================================================ features\safety\data\repositories\safety_repository.dart
+?          uploadImage                    path:/uploads/presign /uploads/presign
+           fields: onProgress, onStage, kind, contentType, sizeBytes, uploadUrl, publicUrl, connectTimeout, receiveTimeout, sendTimeout, key, wrapWidth
+?          _confirm                       path:/uploads/confirm /uploads/confirm /uploads/confirm /uploads/confirm
+           fields: key
+postMultipartForSession uploadFile                     path:/uploads/presign /uploads/presign
+           fields: onProgress, onStage, image, publicUrl, kind, message, contentType, sizeBytes, connectTimeout, receiveTimeout, sendTimeout, uploadUrl, key, wrapWidth
+============================================================ features\uploads\data\repositories\upload_repository.dart
+get        getMyClubs                     path:/clubs/mine/list /clubs/mine/list
+patch      setChatMuted                   path:/notification-preference /notification-preference /notification-preference
+           fields: isMuted, data
+post       markChatRead                   path:/read /read /read
+           fields: messageIds, data
+post       sendChat                       path:-
+           fields: mediaDurationMs, mediaUrl, type, content, data
+get        getMembersPage                 path:/members/page /members/page /members/page
+           fields: limit, cursor, q, queryParameters
+get        fetchDiscoverFeed              path:/clubs/discover /clubs/discover
+           fields: cursor, query, languageCode, collection, q, limit, queryParameters
+post       joinClub                       path:-
+           fields: status
+get        getAllClubs                    path:/clubs /clubs
+get        getClubDetails                 path:-
+           fields: memberLimit, queryParameters
+delete     removeMember                   path:-
+           fields: userId, data
+patch      updateMemberRole               path:-
+           fields: userId, role, data
+delete     cancelRequest                  path:/join-request /join-request /join-request
+post       inviteMember                   path:/invitations /invitations /invitations
+           fields: userId, data
+delete     revokeInvitation               path:/invitations/ /invitations/ /invitations/
+get        getInviteCandidates            path:/invite-candidates /invite-candidates /invite-candidates
+           fields: q, cursor, queryParameters
+get        getAdmissionsPage              path:/admissions/page /admissions/page /admissions/page
+           fields: limit, cursor, q, queryParameters
+get        _legacyAdmissions              path:/admissions /admissions /admissions
+           fields: user, name, username
+get        getAdmissions                  path:/admissions/page /admissions/page /admissions/page
+           fields: limit, queryParameters, requestsCount
+patch      updateSettings                 path:-
+           fields: data
+delete/post resolveRequest                 path:/requests/ /requests/ /requests/ /approve /approve /approve
+patch      setMemberTrusted               path:/members/trust /members/trust /members/trust
+           fields: userId, isTrusted, data
+post       createClub                     path:/clubs /clubs
+           fields: name, description, avatarUrl, languageCode, data
+patch      updateClub                     path:-
+           fields: name, description, avatarUrl, languageCode, data
+============================================================ features\user\data\repositories\club_repository.dart
+get        searchUsers                    path:/users/search /users/search
+           fields: includeBlocked, q, queryParameters
+get        getUser                        path:-
+           fields: view, card, queryParameters
+patch      updatePreferredLanguage        path:/me /me
+           fields: preferredLanguage, data
+get        getMe                          path:/me /me
+get        getFollowRequests              path:/me/follow-requests /me/follow-requests
+           fields: limit, cursor, queryParameters
+get        getFollowRequestCount          path:/me/follow-requests/count /me/follow-requests/count
+           fields: count
+get        getConnectionPresence          path:/connections/presence /connections/presence
+get        getConnectionsPage             path:/page /page /page
+           fields: cursor, query, type, limit, q, queryParameters
+?          getConnections                 path:-
+           fields: request
+?          _fetchConnections              path:-
+           fields: request
+get        getSuggestions                 path:/users/suggestions /users/suggestions
+           fields: languageCode, queryParameters
+get/post   getSuggestionPage              path:/users/suggestions /users/suggestions /users/suggestions/page /users/suggestions/page
+           fields: limit, languageCode, queryParameters, seenIds, data
+patch      updateProfile                  path:/me /me
+           fields: name, username, bio, statusText, avatarUrl, data, error, code, message
+get        checkUsernameAvailability      path:/check-username /check-username
+           fields: username, queryParameters, available
+post       followUser                     path:-
+           fields: refreshSuggestions
+patch      updatePrivateAccount           path:/me /me
+           fields: isPrivate, data
+patch      updateMessagesFromMutualsOnly  path:/me /me
+           fields: messagesFromMutualsOnly, data
+patchForSession removeProfilePhoto             path:/me /me
+           fields: avatarUrl
+delete     restoreSuggestion              path:/users/suggestions /users/suggestions /users/suggestions /dismiss /dismiss /dismiss
+post       dismissSuggestion              path:/users/suggestions /users/suggestions /users/suggestions /dismiss /dismiss /dismiss
+post       matchContacts                  path:/users/contacts/match /users/contacts/match
+           fields: phoneHashes, data, matchedPhoneHash
+patch      updateStoryPushPreference      path:/me /me
+           fields: storyPushEnabled, data
+post       resolveFollowRequest           path:/me/follow-requests/ /me/follow-requests/ /me/follow-requests/
+           fields: accept, reject
+get        getBlockedUsers                path:/users/blocked/list /users/blocked/list
+delete     removeFollower                 path:/me/followers/ /me/followers/ /me/followers/
+patch      updateCallPreference           path:/me /me
+           fields: acceptsCalls, data
+patch      updatePokesFromFollowingOnly   path:/me /me
+           fields: pokesFromFollowingOnly, data
+get        getRoomInviteCandidates        path:/connections/room-invite-candidates /connections/room-invite-candidates
+           fields: cursor, query, onlineCursor, q, queryParameters
+patchForSession promoteProfilePhoto            path:/me /me
+           fields: avatarUrl, avatarSourcePhotoId
+get        getMutualFriends               path:-
+           fields: cursor, queryParameters
+============================================================ features\user\data\repositories\user_repository.dart

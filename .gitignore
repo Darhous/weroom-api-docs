@@ -1,0 +1,6 @@
+*.apk
+*.apks
+*.so
+*.zip
+blutter_out/
+asm/

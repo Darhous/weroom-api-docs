@@ -1,0 +1,164 @@
+
+######### core/network/api_client.dart
+  _sessionExtra/_unwrap get                                
+  _sessionExtra/_unwrap post                               
+  _sessionExtra/_unwrap patch                              
+  _sessionExtra/_unwrap postWithHeaders                    /auth/login
+  _sessionExtra/_unwrap delete                             
+  _unwrap        getForSession                      
+  _unwrap        postForSession                     
+  _unwrap        patchForSession                    
+  _unwrap        postMultipartForSession            /uploads/message-image
+  _sessionExtra/getBytes getBytes                           
+  _unwrap        deleteForSession                   /me
+  ?              onError                            /auth/login /auth/verify /auth/refresh
+
+######### features\auth\data\repositories\auth_repository.dart
+  postWithHeaders _requestOtp                        
+  get            botProtectionConfig                /auth/login-security
+  post           verifyOtp                          /auth/verify
+
+######### features\calls\data\repositories\calls_repository.dart
+  post           end                                
+  get            getCall                            
+  post           accept                             
+  post           decline                            
+  post           registerVoipToken                  /me/voip-token
+  post           ready                              
+  post           start                              
+
+######### features\calls\data\repositories\club_calls_repository.dart
+
+######### features\messages\data\repositories\messages_repository.dart
+  get            getConversations                   /messages/conversations
+  get            getConversation                    
+  get            getUnreadConversationCount         /messages/conversations/unread-count
+  post           closePhotoView                     /close
+  ?              _photoViewPath                     /media
+  get            getMessagesPage                    
+  post           createConversation                 /messages/conversations
+  delete         deleteConversation                 
+  patch          setConversationMuted               /notifications
+  post           markConversationRead               
+  post           sendMessage                        
+  delete         deleteMessage                      
+  ?              commitPhotoView                    /commit
+  post/sessionIdentity _postPhotoSession                  
+  getBytes       loadPhotoView                      
+  ?              preparePhotoView                   /open
+  get            getMessage                         
+
+######### features\room\data\repositories\room_music_repository.dart
+  get            state                              /rooms/ /music
+  post           command                            /rooms/ /music/commands
+  get            search                             /rooms/ /music/search
+
+######### features\room\data\repositories\room_repository.dart
+  get            fetchFeed                          /rooms/feed
+  post           fetchFeedUpdates                   /rooms/feed/updates
+  post           disableCamera                      
+  post           enableCamera                       
+  get            getRoomChat                        
+  post           joinRoom                           
+  get            getRoom                            
+  post           leaveRoom                          
+  post           acceptPrivateRoomInvite            
+  post           declinePrivateRoomInvite           
+  post           cancelPrivateRoomInvite            
+  post           requestPrivateRoom                 /rooms/private-invites
+  post           promoteToModerator                 
+  post           raiseHand                          
+  post           acceptSpeakerInvite                
+  post           joinStage                          
+  post           lowerHand                          
+  post           endRoom                            
+  post           banUser                            
+  post           kickUser                           
+  post           moveToAudience                     
+  post           closeParticipantCamera             
+  post           muteSpeaker                        
+  post           demoteModerator                    
+  post           inviteToSpeak                      
+  post           approveSpeaker                     
+  post           inviteToPrivateRoom                
+  post           sendRoomChat                       
+  delete         deleteRoomChatMessage              
+  post           createRoom                         /rooms
+  patch          updateRoomSettings                 
+  post           inviteUserToRoom                   
+  get            getModeratorHistory                
+  get            getRoomAccess                      /access
+  get            getLinkPreview                     /link-previews
+
+######### features\safety\data\repositories\safety_repository.dart
+  post           submitReport                       /reports
+
+######### features\uploads\data\repositories\upload_repository.dart
+  ?              uploadImage                        /uploads/presign
+  ?              _confirm                           /uploads/confirm
+  postForSession _post                              
+  postMultipartForSession uploadFile                         /uploads/presign
+
+######### features\user\data\repositories\club_repository.dart
+  get            getMyClubs                         /clubs/mine/list
+  patch          setChatMuted                       /notification-preference
+  get            getChat                            
+  post           markChatRead                       /read
+  post           sendChat                           
+  get            getMembersPage                     /members/page
+  get            fetchDiscoverFeed                  /clubs/discover
+  post           joinClub                           
+  get            getAllClubs                        /clubs
+  get            getClubDetails                     
+  delete         deleteClub                         
+  delete         leaveClub                          
+  delete         removeMember                       
+  patch          updateMemberRole                   
+  delete         cancelRequest                      /join-request
+  post           inviteMember                       /invitations
+  delete         revokeInvitation                   /invitations/
+  get            getInviteCandidates                /invite-candidates
+  get            getAdmissionsPage                  /admissions/page
+  get            _legacyAdmissions                  /admissions
+  get            getAdmissions                      /admissions/page
+  patch          updateSettings                     
+  delete/post    resolveRequest                     /requests/ /approve
+  patch          setMemberTrusted                   /members/trust
+  post           createClub                         /clubs
+  patch          updateClub                         
+
+######### features\user\data\repositories\user_repository.dart
+  get            searchUsers                        /users/search
+  get            getUser                            
+  patch          updatePreferredLanguage            /me
+  get            getMe                              /me
+  get            getFollowRequests                  /me/follow-requests
+  get            getFollowRequestCount              /me/follow-requests/count
+  get            getConnectionPresence              /connections/presence
+  get            getConnectionsPage                 /page
+  get            getSuggestions                     /users/suggestions
+  get/post       getSuggestionPage                  /users/suggestions /users/suggestions/page
+  delete         unblockUser                        
+  post           blockUser                          
+  patch          updateProfile                      /me
+  get            checkUsernameAvailability          /check-username
+  post           unfollowUser                       
+  post           followUser                         
+  patch          updatePrivateAccount               /me
+  post           pokeUser                           
+  patch          updateMessagesFromMutualsOnly      /me
+  patchForSession removeProfilePhoto                 /me
+  delete         restoreSuggestion                  /users/suggestions /dismiss
+  post           dismissSuggestion                  /users/suggestions /dismiss
+  post           matchContacts                      /users/contacts/match
+  patch          updateStoryPushPreference          /me
+  post           resolveFollowRequest               /me/follow-requests/
+  get            getBlockedUsers                    /users/blocked/list
+  delete         removeFollower                     /me/followers/
+  deleteForSession deleteAccount                      
+  patch          updateCallPreference               /me
+  patch          updatePokesFromFollowingOnly       /me
+  get            getRoomInviteCandidates            /connections/room-invite-candidates
+  patchForSession promoteProfilePhoto                /me
+  get            getMutualFriends                   
+  get            getUserByUsername                  
